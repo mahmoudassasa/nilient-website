@@ -2,11 +2,33 @@ import { useEffect, useRef } from 'react';
 import { ExternalLink, CheckCircle2, Sparkles } from 'lucide-react';
 import { useLang } from '../contexts/LanguageContext';
 
-function AppStoreBadge({ store, label }: { store: 'apple' | 'google'; label: string }) {
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.routina.app';
+
+function PlayStoreBadge({ label }: { label: string }) {
   return (
-    <button
-      type="button"
-      className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#0a0f1d] hover:bg-[#1a233b] transition-all duration-200 border border-white/10 hover:border-teal-500/30 group"
+    <a
+      href={PLAY_STORE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-400 hover:to-teal-500 transition-all duration-200 border border-teal-400/40 group shadow-lg shadow-teal-500/20"
+    >
+      <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M3.18 23.76c.3.17.64.24.99.2l12.5-7.22-2.72-2.72-10.77 9.74zM.5 1.39C.19 1.71 0 2.2 0 2.84v18.32c0 .64.19 1.13.5 1.45l.08.08 10.26-10.26v-.24L.58 1.31.5 1.39zM20.43 10.36l-2.91-1.68-3.07 3.07 3.07 3.07 2.94-1.7c.84-.48.84-1.28-.03-1.76zM4.17.24l12.5 7.22-2.72 2.72L3.18.44C3.52.05 3.87-.06 4.17.24z" />
+      </svg>
+      <div className="flex flex-col items-start leading-tight">
+        <span className="text-white/80 text-[10px]">Get it on</span>
+        <span className="text-white text-xs font-semibold">{label}</span>
+      </div>
+      <ExternalLink size={12} className="text-white/70 group-hover:text-white transition-colors ms-auto" />
+    </a>
+  );
+}
+
+function ComingSoonBadge({ store, label }: { store: 'apple' | 'google'; label: string }) {
+  return (
+    <div
+      aria-disabled="true"
+      className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#0a0f1d] border border-white/10 opacity-60 cursor-not-allowed select-none"
     >
       {store === 'apple' ? (
         <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
@@ -23,8 +45,8 @@ function AppStoreBadge({ store, label }: { store: 'apple' | 'google'; label: str
         </span>
         <span className="text-white text-xs font-semibold">{label}</span>
       </div>
-      <ExternalLink size={12} className="text-slate-500 group-hover:text-teal-400 transition-colors ms-auto" />
-    </button>
+      <span className="ms-auto text-[10px] font-semibold text-slate-400">SOON</span>
+    </div>
   );
 }
 
@@ -32,10 +54,12 @@ function AppCard({
   app,
   accent,
   index,
+  comingSoon = false,
 }: {
   app: { name: string; tagline: string; description: string; features: string[]; badge: string };
   accent: 'teal' | 'indigo';
   index: number;
+  comingSoon?: boolean;
 }) {
   const { t } = useLang();
   const { apps } = t;
@@ -113,20 +137,24 @@ function AppCard({
         <p className="text-slate-300 leading-relaxed text-sm mb-6">{app.description}</p>
 
         {/* Features list */}
-        <ul className="flex flex-col gap-2.5 mb-8">
-          {app.features.map((feature, i) => (
-            <li key={i} className="flex items-center gap-2.5 text-sm text-slate-300">
-              <CheckCircle2 size={16} className={`shrink-0 ${featureColor}`} />
-              {feature}
-            </li>
-          ))}
-        </ul>
+        {!comingSoon && (
+          <ul className="flex flex-col gap-2.5 mb-8">
+            {app.features.map((feature, i) => (
+              <li key={i} className="flex items-center gap-2.5 text-sm text-slate-300">
+                <CheckCircle2 size={16} className={`shrink-0 ${featureColor}`} />
+                {feature}
+              </li>
+            ))}
+          </ul>
+        )}
 
         {/* Store Badges */}
-        <div className="flex flex-col sm:flex-row gap-3">
-          <AppStoreBadge store="apple" label={apps.appStore} />
-          <AppStoreBadge store="google" label={apps.playStore} />
-        </div>
+        {!comingSoon && (
+          <div className="flex flex-col sm:flex-row gap-3">
+            <PlayStoreBadge label={apps.playStore} />
+            <ComingSoonBadge store="apple" label={apps.appStore} />
+          </div>
+        )}
       </div>
     </div>
   );
@@ -174,7 +202,7 @@ export default function Apps() {
         {/* App Cards Grid */}
         <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           <AppCard app={apps.routina} accent="teal" index={0} />
-          <AppCard app={apps.plato} accent="indigo" index={1} />
+          <AppCard app={apps.plato} accent="indigo" index={1} comingSoon />
         </div>
       </div>
     </section>

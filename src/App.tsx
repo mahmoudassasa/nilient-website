@@ -5,6 +5,7 @@ import Apps from './components/Apps';
 import TechStack from './components/TechStack';
 import About from './components/About';
 import Contact from './components/Contact';
+import Social from './components/Social';
 import Footer from './components/Footer';
 
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
           <TechStack />
           <About />
           <Contact />
+          <Social />
         </main>
         <Footer />
       </div>
