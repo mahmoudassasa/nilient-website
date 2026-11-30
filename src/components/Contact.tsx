@@ -1,16 +1,19 @@
 import { useState, useEffect, useRef, FormEvent } from 'react';
-import { Send, Mail, CheckCircle, ArrowRight } from 'lucide-react';
+import { Send, Mail, CheckCircle } from 'lucide-react';
 import { useLang } from '../contexts/LanguageContext';
 
+const CONTACT_ENDPOINT = 'https://gvqgliulacfmhscswyid.supabase.co/functions/v1/contact-form';
+
+type Status = 'idle' | 'sending' | 'success' | 'error';
+type ErrorKind = '429' | '400' | 'generic';
+
 export default function Contact() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { contact } = t;
 
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [submitted, setSubmitted] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [newsletter, setNewsletter] = useState('');
-  const [newsletterDone, setNewsletterDone] = useState(false);
+  const [form, setForm] = useState({ name: '', email: '', message: '', website: '' });
+  const [status, setStatus] = useState<Status>('idle');
+  const [errorKind, setErrorKind] = useState<ErrorKind>('generic');
 
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -33,19 +36,71 @@ export default function Contact() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.email || !form.message) return;
-    setSending(true);
-    await new Promise(r => setTimeout(r, 1400));
-    setSending(false);
-    setSubmitted(true);
+    if (status === 'sending') return;
+    setStatus('sending');
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+
+    try {
+      const res = await fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          message: form.message,
+          website: form.website,
+          language: lang,
+        }),
+        signal: controller.signal,
+      });
+
+      if (res.status === 429) {
+        setErrorKind('429');
+        setStatus('error');
+        return;
+      }
+      if (res.status === 400) {
+        setErrorKind('400');
+        setStatus('error');
+        return;
+      }
+      if (res.status !== 200) {
+        setErrorKind('generic');
+        setStatus('error');
+        return;
+      }
+
+      let data: { ok?: unknown } | null = null;
+      try {
+        data = await res.json();
+      } catch {
+        setErrorKind('generic');
+        setStatus('error');
+        return;
+      }
+
+      if (data && data.ok === true) {
+        setStatus('success');
+      } else {
+        setErrorKind('generic');
+        setStatus('error');
+      }
+    } catch {
+      setErrorKind('generic');
+      setStatus('error');
+    } finally {
+      clearTimeout(timer);
+    }
   };
 
-  const handleNewsletter = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!newsletter) return;
-    await new Promise(r => setTimeout(r, 800));
-    setNewsletterDone(true);
-  };
+  const errorMessage =
+    errorKind === '429'
+      ? contact.error429
+      : errorKind === '400'
+        ? contact.error400
+        : contact.errorGeneric;
 
   return (
     <section id="contact" className="py-28 bg-[#0a0f1d] relative overflow-hidden text-white">
@@ -69,12 +124,12 @@ export default function Contact() {
           <p className="text-slate-300 max-w-xl mx-auto leading-relaxed text-base">{contact.subtitle}</p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-10 max-w-5xl mx-auto">
+        <div className="grid lg:grid-cols-2 lg:items-start gap-10 max-w-5xl mx-auto">
           {/* Contact Form */}
           <div className="reveal">
-            <div className="bg-[#12192e] rounded-3xl p-8 h-full border border-teal-500/20 shadow-xl">
-              {submitted ? (
-                <div className="h-full flex flex-col items-center justify-center text-center gap-5 py-8">
+            <div className="bg-[#12192e] rounded-3xl p-8 border border-teal-500/20 shadow-xl">
+              {status === 'success' ? (
+                <div className="flex flex-col items-center justify-center text-center gap-5 py-8">
                   <div className="w-20 h-20 rounded-2xl bg-teal-500/20 flex items-center justify-center border border-teal-500/30">
                     <CheckCircle size={40} className="text-teal-400" />
                   </div>
@@ -85,12 +140,25 @@ export default function Contact() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                  {/* Honeypot (hidden from users and assistive tech) */}
+                  <input
+                    type="text"
+                    name="website"
+                    value={form.website}
+                    onChange={e => setForm(f => ({ ...f, website: e.target.value }))}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="sr-only"
+                  />
+
                   <div>
                     <input
                       type="text"
                       placeholder={contact.namePlaceholder}
                       value={form.name}
                       onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
+                      maxLength={100}
                       className="w-full px-4 py-3.5 rounded-xl bg-[#0a0f1d] border border-white/10 text-white placeholder-slate-400 outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400 transition-all duration-200 text-sm"
                       required
                     />
@@ -101,6 +169,7 @@ export default function Contact() {
                       placeholder={contact.emailPlaceholder}
                       value={form.email}
                       onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
+                      maxLength={254}
                       className="w-full px-4 py-3.5 rounded-xl bg-[#0a0f1d] border border-white/10 text-white placeholder-slate-400 outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400 transition-all duration-200 text-sm"
                       required
                     />
@@ -111,16 +180,40 @@ export default function Contact() {
                       placeholder={contact.messagePlaceholder}
                       value={form.message}
                       onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
+                      maxLength={2000}
                       className="w-full px-4 py-3.5 rounded-xl bg-[#0a0f1d] border border-white/10 text-white placeholder-slate-400 outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400 transition-all duration-200 text-sm resize-none"
                       required
                     />
+                    <div className="mt-1.5 text-end text-xs text-slate-500" dir="ltr">
+                      {form.message.length}/2000
+                    </div>
                   </div>
+
+                  {status === 'error' && (
+                    <p className="text-sm text-red-400">
+                      {errorKind === 'generic' ? (
+                        <>
+                          {contact.errorGenericPrefix}{' '}
+                          <a
+                            href="mailto:support@nilient.com"
+                            dir="ltr"
+                            className="underline hover:text-red-300 transition-colors"
+                          >
+                            support@nilient.com
+                          </a>
+                        </>
+                      ) : (
+                        errorMessage
+                      )}
+                    </p>
+                  )}
+
                   <button
                     type="submit"
-                    disabled={sending}
+                    disabled={status === 'sending'}
                     className="btn-primary justify-center w-full py-3.5 rounded-xl bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-400 hover:to-teal-500 text-white font-semibold flex items-center gap-2 transition-all shadow-lg shadow-teal-500/20 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    {sending ? (
+                    {status === 'sending' ? (
                       <>
                         <div className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
                         {contact.sending}
@@ -137,55 +230,42 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* Newsletter + Info */}
-          <div className="reveal flex flex-col gap-6">
-            {/* Newsletter card */}
-            <div className="bg-[#12192e] rounded-3xl p-8 border border-amber-500/20 shadow-xl">
-              <div className="w-12 h-12 rounded-2xl bg-amber-500/15 flex items-center justify-center mb-5 border border-amber-500/20">
-                <Mail size={22} className="text-amber-400" />
-              </div>
-              <h3 className="text-xl font-display font-bold text-white mb-2">{contact.newsletter.title}</h3>
-              <p className="text-slate-300 text-sm leading-relaxed mb-6">{contact.newsletter.sub}</p>
-
-              {newsletterDone ? (
-                <div className="flex items-center gap-3 text-teal-400">
-                  <CheckCircle size={18} />
-                  <span className="text-sm font-semibold">{contact.newsletter.success}</span>
-                </div>
-              ) : (
-                <form onSubmit={handleNewsletter} className="flex gap-3">
-                  <input
-                    type="email"
-                    placeholder={contact.newsletter.placeholder}
-                    value={newsletter}
-                    onChange={e => setNewsletter(e.target.value)}
-                    className="flex-1 min-w-0 px-4 py-3 rounded-xl bg-[#0a0f1d] border border-white/10 text-white placeholder-slate-400 outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-all text-sm"
-                    required
-                  />
-                  <button type="submit" className="shrink-0 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition-all text-sm flex items-center justify-center shadow-lg shadow-amber-500/20">
-                    <ArrowRight size={18} />
-                  </button>
-                </form>
-              )}
-            </div>
-
-            {/* Contact details */}
-            <div className="bg-[#12192e] rounded-3xl p-8 flex-1 border border-white/10 shadow-xl">
-              <h3 className="text-lg font-display font-bold text-white mb-5">Quick Contact</h3>
+          {/* Quick Contact */}
+          <div className="reveal">
+            <div className="bg-[#12192e] rounded-3xl p-8 border border-white/10 shadow-xl">
+              <h3 className="text-lg font-display font-bold text-white mb-5">{contact.quickTitle}</h3>
               <div className="flex flex-col gap-4">
-                {[
-                  { icon: '📧', label: 'Email', value: 'support@nilient.com' },
-                  { icon: '🌍', label: 'Website', value: 'https://nilient.com' },
-                  { icon: '📍', label: 'Location', value: 'Global, Remote-First' },
-                ].map((item, i) => (
-                  <div key={i} className="flex items-center gap-3 text-sm">
-                    <span className="text-lg p-2 rounded-xl bg-[#0a0f1d] border border-white/5">{item.icon}</span>
-                    <div>
-                      <p className="text-slate-400 text-[10px] font-semibold uppercase tracking-wider">{item.label}</p>
-                      <p className="text-slate-200 font-medium">{item.value}</p>
-                    </div>
+                <div className="flex items-center gap-3 text-sm">
+                  <span className="p-2 rounded-xl bg-[#0a0f1d] border border-white/5 text-slate-300 flex items-center justify-center">
+                    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                  </span>
+                  <div>
+                    <p className="text-slate-400 text-[10px] font-semibold uppercase tracking-wider">{contact.emailLabel}</p>
+                    <a
+                      href="mailto:support@nilient.com"
+                      dir="ltr"
+                      aria-label={contact.emailAria}
+                      className="text-slate-200 font-medium hover:text-teal-400 transition-colors duration-200"
+                    >
+                      support@nilient.com
+                    </a>
                   </div>
-                ))}
+                </div>
+                <div className="flex items-center gap-3 text-sm">
+                  <span className="p-2 rounded-xl bg-[#0a0f1d] border border-white/5 text-slate-300 flex items-center justify-center">
+                    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </span>
+                  <div>
+                    <p className="text-slate-400 text-[10px] font-semibold uppercase tracking-wider">{contact.locationLabel}</p>
+                    <p className="text-slate-200 font-medium">{contact.locationValue}</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

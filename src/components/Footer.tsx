@@ -1,13 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Instagram, Facebook, Youtube, Send } from 'lucide-react';
 import { useLang } from '../contexts/LanguageContext';
-
-const socialLinks = [
-  { icon: Instagram, href: 'https://www.instagram.com/nilient_software', label: 'Instagram' },
-  { icon: Facebook, href: 'https://www.facebook.com/nilient.software', label: 'Facebook' },
-  { icon: Youtube, href: 'https://www.youtube.com/@nilient_software_solutions', label: 'YouTube' },
-  { icon: Send, href: 'https://t.me/nilient', label: 'Telegram' },
-];
 
 export default function Footer() {
   const { t } = useLang();
@@ -67,21 +59,6 @@ export default function Footer() {
             <p className="text-slate-400 text-sm leading-relaxed max-w-xs mb-6">
               {footer.tagline}
             </p>
-            {/* Social icons */}
-            <div className="flex items-center gap-3">
-              {socialLinks.map(({ icon: Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="w-10 h-10 rounded-xl bg-[#12192e] hover:bg-[#1a233b] border border-white/10 hover:border-teal-500/40 flex items-center justify-center text-slate-400 hover:text-teal-400 transition-all duration-200 shadow-md"
-                >
-                  <Icon size={18} />
-                </a>
-              ))}
-            </div>
           </div>
 
           {/* Quick Links */}
@@ -129,7 +106,9 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="reveal flex items-center justify-center sm:justify-start">
-          <p className="text-slate-500 text-xs">{footer.copyright}</p>
+          <p className="text-slate-500 text-xs">
+            © {new Date().getFullYear()} {footer.copyright}
+          </p>
         </div>
       </div>
     </footer>
