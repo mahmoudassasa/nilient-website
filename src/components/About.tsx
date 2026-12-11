@@ -42,25 +42,17 @@ export default function About() {
           
           {/* Left Visual Area */}
           <div className="relative flex justify-center items-center">
-            <div className="relative">
-              {/* Background Glow */}
-              <div className="absolute inset-0 rounded-full bg-teal-500/20 blur-3xl scale-125" />
-
-              {/* Floating App Preview */}
-              <div className="relative z-10 reveal">
+            <div className="relative mx-auto w-[260px] sm:w-[300px] lg:w-[330px]">
+              <div className="absolute -inset-8 rounded-[4rem] bg-cyan-500/25 blur-[60px]" aria-hidden="true" />
+              <div className="relative overflow-hidden rounded-[2.5rem] border-[9px] border-[#0a0e18] bg-[#0a0e18] shadow-2xl shadow-black/70 ring-1 ring-white/10 reveal">
                 <img
                   src="/assets/images/app-home.jpg"
                   alt={about.imgAlt}
                   width={722}
                   height={1590}
                   loading="lazy"
-                  className="w-full max-w-[260px] sm:max-w-[290px] h-auto object-contain transition-transform duration-500 hover:scale-105"
+                  className="block h-auto w-full"
                 />
-              </div>
-
-              {/* Floating Logo Badge */}
-              <div className="absolute -top-4 -right-6 z-20 bg-[#12192e] border border-teal-500/30 rounded-2xl p-3 shadow-2xl reveal flex items-center justify-center w-16 h-16">
-                <img src="/assets/images/logo-transparent.png" alt="Nilient Logo" width={512} height={512} loading="lazy" className="w-full h-full object-contain" />
               </div>
 
               {/* Floating Stat Card */}

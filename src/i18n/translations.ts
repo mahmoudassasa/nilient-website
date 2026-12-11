@@ -142,6 +142,11 @@ export const translations = {
       homeTitle: 'Everything you\'re building, in one place',
       homeBody: 'Your habits, streaks and progress on one screen, ready the moment you open the app.',
     },
+    notFound: {
+      title: 'Page not found',
+      body: 'The page you\'re looking for doesn\'t exist or may have moved.',
+      home: 'Back to homepage',
+    },
     meta: {
       title: 'Nilient — Modern Software Studio',
       description: 'Nilient builds modern software, mobile experiences, and high-impact digital products with a developer-first, tech agency vibe.',
@@ -322,6 +327,11 @@ export const translations = {
       ariaLabel: 'فيديو تعريفي بتطبيق روتينا',
       homeTitle: 'كل ما تبنيه، في مكان واحد',
       homeBody: 'عاداتك وسلاسلك وتقدمك على شاشة واحدة، جاهزة فور فتح التطبيق.',
+    },
+    notFound: {
+      title: 'الصفحة غير موجودة',
+      body: 'الصفحة التي تبحث عنها غير موجودة أو ربما تم نقلها.',
+      home: 'العودة إلى الصفحة الرئيسية',
     },
     meta: {
       title: 'نيليينت — استوديو برمجيات حديث',

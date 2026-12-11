@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import { LanguageProvider } from './contexts/LanguageContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -9,6 +9,7 @@ import Contact from './components/Contact';
 import Social from './components/Social';
 import Footer from './components/Footer';
 import RoutinaPage from './components/RoutinaPage';
+import NotFound from './components/NotFound';
 
 function Site() {
   return (
@@ -35,7 +36,7 @@ export default function App() {
         <Route path="/ar" element={<Site />} />
         <Route path="/apps/routina" element={<RoutinaPage />} />
         <Route path="/ar/apps/routina" element={<RoutinaPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </LanguageProvider>
   );

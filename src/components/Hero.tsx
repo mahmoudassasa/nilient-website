@@ -136,9 +136,14 @@ export default function Hero() {
               style={{ animationDelay: '1s' }}
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center shadow-lg shrink-0">
-                  <span className="text-white text-lg font-display font-700">R</span>
-                </div>
+                <img
+                  src="/assets/images/routina_icon.png"
+                  alt=""
+                  aria-hidden="true"
+                  width={512}
+                  height={512}
+                  className="w-10 h-10 rounded-xl shadow-lg shrink-0"
+                />
                 <div>
                   <p className="text-white text-xs font-semibold whitespace-nowrap">{hero.appName}</p>
                   <p className="text-teal-300/80 text-[11px] whitespace-nowrap">{hero.appTagline}</p>
