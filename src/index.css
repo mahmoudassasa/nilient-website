@@ -108,7 +108,7 @@
 
   .btn-primary {
     @apply inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-white transition-all duration-300;
-    background: linear-gradient(135deg, #1A7EA6, #2E9FD0);
+    background: linear-gradient(135deg, #155F80, #0F4560);
     box-shadow: 0 4px 24px rgba(26, 126, 166, 0.35);
   }
 
@@ -130,20 +130,20 @@
 
   .btn-outline {
     @apply inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold transition-all duration-300;
-    border: 1.5px solid rgba(26, 126, 166, 0.5);
-    color: #1A7EA6;
+    border: 1.5px solid rgba(90, 184, 224, 0.5);
+    color: #5AB8E0;
   }
 
   .btn-outline:hover {
-    background: rgba(26, 126, 166, 0.08);
-    border-color: #1A7EA6;
+    background: rgba(90, 184, 224, 0.08);
+    border-color: #5AB8E0;
     transform: translateY(-2px);
   }
 
   .section-badge {
     @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold;
     background: rgba(26, 126, 166, 0.1);
-    color: #1A7EA6;
+    color: #5AB8E0;
     border: 1px solid rgba(26, 126, 166, 0.2);
   }
 

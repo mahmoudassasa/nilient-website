@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { ExternalLink, CheckCircle2, Sparkles } from 'lucide-react';
 import { useLang } from '../contexts/LanguageContext';
 
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.routina.app';
 
 function PlayStoreBadge({ label }: { label: string }) {
+  const { t } = useLang();
   return (
     <a
       href={PLAY_STORE_URL}
@@ -16,7 +18,7 @@ function PlayStoreBadge({ label }: { label: string }) {
         <path d="M3.18 23.76c.3.17.64.24.99.2l12.5-7.22-2.72-2.72-10.77 9.74zM.5 1.39C.19 1.71 0 2.2 0 2.84v18.32c0 .64.19 1.13.5 1.45l.08.08 10.26-10.26v-.24L.58 1.31.5 1.39zM20.43 10.36l-2.91-1.68-3.07 3.07 3.07 3.07 2.94-1.7c.84-.48.84-1.28-.03-1.76zM4.17.24l12.5 7.22-2.72 2.72L3.18.44C3.52.05 3.87-.06 4.17.24z" />
       </svg>
       <div className="flex flex-col items-start leading-tight">
-        <span className="text-white/80 text-[10px]">Get it on</span>
+        <span className="text-white/80 text-[10px]">{t.apps.getItOn}</span>
         <span className="text-white text-xs font-semibold">{label}</span>
       </div>
       <ExternalLink size={12} className="text-white/70 group-hover:text-white transition-colors ms-auto" />
@@ -25,6 +27,7 @@ function PlayStoreBadge({ label }: { label: string }) {
 }
 
 function ComingSoonBadge({ store, label }: { store: 'apple' | 'google'; label: string }) {
+  const { t } = useLang();
   return (
     <div
       aria-disabled="true"
@@ -41,11 +44,11 @@ function ComingSoonBadge({ store, label }: { store: 'apple' | 'google'; label: s
       )}
       <div className="flex flex-col items-start leading-tight">
         <span className="text-slate-400 text-[10px]">
-          {store === 'apple' ? 'Download on the' : 'Get it on'}
+          {store === 'apple' ? t.apps.downloadOn : t.apps.getItOn}
         </span>
         <span className="text-white text-xs font-semibold">{label}</span>
       </div>
-      <span className="ms-auto text-[10px] font-semibold text-slate-400">SOON</span>
+      <span className="ms-auto text-[10px] font-semibold text-slate-400">{t.apps.comingSoon}</span>
     </div>
   );
 }
@@ -61,8 +64,9 @@ function AppCard({
   index: number;
   comingSoon?: boolean;
 }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { apps } = t;
+  const productHref = lang === 'ar' ? '/ar/apps/routina' : '/apps/routina';
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -79,9 +83,6 @@ function AppCard({
   }, []);
 
   const isTeal = accent === 'teal';
-  const gradHeader = isTeal
-    ? 'from-teal-900/40 via-teal-800/20 to-slate-900'
-    : 'from-indigo-900/40 via-indigo-800/20 to-slate-900';
   const badgeBg = isTeal
     ? 'bg-teal-500/15 text-teal-300 border-teal-500/30'
     : 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30';
@@ -93,30 +94,49 @@ function AppCard({
   return (
     <div
       ref={ref}
-      className={`reveal bg-[#12192e] rounded-3xl overflow-hidden border ${borderColor} transition-all duration-300 shadow-xl hover:-translate-y-1.5`}
+      className={`relative reveal bg-[#12192e] rounded-3xl overflow-hidden border ${borderColor} transition-all duration-300 shadow-xl hover:-translate-y-1.5`}
       style={{ transitionDelay: `${index * 0.15}s` }}
     >
+      {/* Whole-card link (stretched link); store badges sit above it */}
+      {!comingSoon && (
+        <Link
+          to={productHref}
+          aria-label={app.name}
+          className="absolute inset-0 z-20 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:ring-inset"
+        />
+      )}
       {/* App Visual Header */}
-      <div className={`relative bg-gradient-to-b ${gradHeader} h-64 flex items-center justify-center overflow-hidden border-b border-white/5`}>
+      <div
+        className={
+          isTeal
+            ? 'relative flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br from-[#0f2340] via-[#0c1a2e] to-[#12192e]'
+            : 'relative bg-[#12192e] flex items-center justify-center border-b border-white/5 px-6 py-8'
+        }
+      >
         {/* Glow orb */}
-        <div className={`absolute w-48 h-48 rounded-full blur-3xl pointer-events-none ${isTeal ? 'bg-teal-500/20' : 'bg-indigo-500/20'}`} />
-
-        {/* Real App Screenshot or Placeholder */}
         {isTeal ? (
-          <div className="relative z-10 pt-8 transition-transform duration-500 hover:scale-105">
-            <img
-              src="/assets/images/rotina-hero.png"
-              alt={app.name}
-              className="w-44 h-auto object-contain drop-shadow-[0_15px_25px_rgba(0,0,0,0.8)]"
-            />
-          </div>
+          <div className="absolute h-52 w-52 rounded-full bg-cyan-500/25 blur-3xl" aria-hidden="true" />
+        ) : (
+          <div className="absolute w-48 h-48 rounded-full blur-3xl pointer-events-none bg-indigo-500/20" aria-hidden="true" />
+        )}
+
+        {/* App icon or Placeholder */}
+        {isTeal ? (
+          <img
+            src="/assets/images/routina_icon.png"
+            alt={app.name}
+            width={512}
+            height={512}
+            loading="lazy"
+            className="relative h-24 w-24 rounded-[1.5rem] shadow-xl shadow-black/50 ring-1 ring-white/10"
+          />
         ) : (
           <div className="relative z-10 flex flex-col items-center justify-center gap-3 p-6 glass rounded-2xl border border-indigo-500/30 max-w-[200px] text-center shadow-2xl">
             <div className="w-12 h-12 rounded-xl bg-indigo-500/20 flex items-center justify-center text-indigo-400">
               <Sparkles size={24} />
             </div>
             <p className="text-white font-bold text-sm">{app.name}</p>
-            <p className="text-indigo-300/80 text-xs">Coming Soon</p>
+            <p className="text-indigo-300/80 text-xs">{apps.comingSoon}</p>
           </div>
         )}
 
@@ -150,7 +170,7 @@ function AppCard({
 
         {/* Store Badges */}
         {!comingSoon && (
-          <div className="flex flex-col sm:flex-row gap-3">
+          <div className="relative z-30 flex flex-col sm:flex-row gap-3">
             <PlayStoreBadge label={apps.playStore} />
             <ComingSoonBadge store="apple" label={apps.appStore} />
           </div>

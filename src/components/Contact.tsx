@@ -129,7 +129,7 @@ export default function Contact() {
           <div className="reveal">
             <div className="bg-[#12192e] rounded-3xl p-8 border border-teal-500/20 shadow-xl">
               {status === 'success' ? (
-                <div className="flex flex-col items-center justify-center text-center gap-5 py-8">
+                <div className="flex flex-col items-center justify-center text-center gap-5 py-8" role="status" aria-live="polite">
                   <div className="w-20 h-20 rounded-2xl bg-teal-500/20 flex items-center justify-center border border-teal-500/30">
                     <CheckCircle size={40} className="text-teal-400" />
                   </div>
@@ -153,29 +153,37 @@ export default function Contact() {
                   />
 
                   <div>
+                    <label htmlFor="contact-name" className="sr-only">{contact.nameLabel}</label>
                     <input
+                      id="contact-name"
                       type="text"
                       placeholder={contact.namePlaceholder}
                       value={form.name}
                       onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
                       maxLength={100}
+                      autoComplete="name"
                       className="w-full px-4 py-3.5 rounded-xl bg-[#0a0f1d] border border-white/10 text-white placeholder-slate-400 outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400 transition-all duration-200 text-sm"
                       required
                     />
                   </div>
                   <div>
+                    <label htmlFor="contact-email" className="sr-only">{contact.emailLabel}</label>
                     <input
+                      id="contact-email"
                       type="email"
                       placeholder={contact.emailPlaceholder}
                       value={form.email}
                       onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
                       maxLength={254}
+                      autoComplete="email"
                       className="w-full px-4 py-3.5 rounded-xl bg-[#0a0f1d] border border-white/10 text-white placeholder-slate-400 outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400 transition-all duration-200 text-sm"
                       required
                     />
                   </div>
                   <div>
+                    <label htmlFor="contact-message" className="sr-only">{contact.messageLabel}</label>
                     <textarea
+                      id="contact-message"
                       rows={5}
                       placeholder={contact.messagePlaceholder}
                       value={form.message}
@@ -184,13 +192,13 @@ export default function Contact() {
                       className="w-full px-4 py-3.5 rounded-xl bg-[#0a0f1d] border border-white/10 text-white placeholder-slate-400 outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400 transition-all duration-200 text-sm resize-none"
                       required
                     />
-                    <div className="mt-1.5 text-end text-xs text-slate-500" dir="ltr">
+                    <div className="mt-1.5 text-end text-xs text-slate-400" dir="ltr">
                       {form.message.length}/2000
                     </div>
                   </div>
 
                   {status === 'error' && (
-                    <p className="text-sm text-red-400">
+                    <p className="text-sm text-red-400" role="alert" aria-live="assertive">
                       {errorKind === 'generic' ? (
                         <>
                           {contact.errorGenericPrefix}{' '}
@@ -211,7 +219,7 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={status === 'sending'}
-                    className="btn-primary justify-center w-full py-3.5 rounded-xl bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-400 hover:to-teal-500 text-white font-semibold flex items-center gap-2 transition-all shadow-lg shadow-teal-500/20 disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="btn-primary justify-center w-full py-3.5 rounded-xl bg-gradient-to-r from-teal-700 to-teal-800 hover:from-teal-600 hover:to-teal-700 text-white font-semibold flex items-center gap-2 transition-all shadow-lg shadow-teal-500/20 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {status === 'sending' ? (
                       <>

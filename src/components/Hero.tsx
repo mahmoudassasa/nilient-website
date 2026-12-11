@@ -1,22 +1,17 @@
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { useLang } from '../contexts/LanguageContext';
 
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.routina.app';
+
 export default function Hero() {
   const { t } = useLang();
   const { hero } = t;
-
-  const scrollToApps = () => {
-    document.querySelector('#apps')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const scrollToContact = () => {
-    document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-  };
 
   return (
     <section
       id="home"
       className="relative min-h-screen bg-[#0a0f1d] flex flex-col justify-center overflow-hidden"
+      style={{ overflowX: 'clip' }}
     >
       {/* Background decorations */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -81,21 +76,21 @@ export default function Hero() {
             className="flex flex-wrap gap-4 animate-fade-up"
             style={{ animationDelay: '0.4s' }}
           >
-            <button
-              type="button"
-              onClick={scrollToApps}
+            <a
+              href={PLAY_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-primary text-sm flex items-center gap-2"
             >
-              {hero.cta1}
+              {hero.ctaPlay}
               <ArrowRight size={16} />
-            </button>
-            <button
-              type="button"
-              onClick={scrollToContact}
-              className="btn-outline text-sm"
-            >
+            </a>
+            <a href="#apps" className="btn-outline text-sm flex items-center">
+              {hero.cta1}
+            </a>
+            <a href="#contact" className="btn-outline text-sm flex items-center">
               {hero.cta2}
-            </button>
+            </a>
           </div>
 
           {/* Stats */}
@@ -121,22 +116,23 @@ export default function Hero() {
           className="flex-1 flex justify-center items-center animate-fade-in"
           style={{ animationDelay: '0.4s' }}
         >
-          <div className="relative">
-            {/* Soft Glow behind the phone */}
-            <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-teal-500/20 to-teal-300/10 blur-3xl scale-125 pointer-events-none" />
-
-            {/* App Screen Container */}
-            <div className="relative z-10 animate-float drop-shadow-[0_25px_35px_rgba(0,0,0,0.6)]">
+          <div className="relative mx-auto w-[260px] sm:w-[300px] lg:w-[330px] mb-16">
+            <div className="absolute -inset-8 rounded-[4rem] bg-cyan-500/25 blur-[60px]" aria-hidden="true" />
+            <div className="relative overflow-hidden rounded-[2.5rem] border-[9px] border-[#0a0e18] bg-[#0a0e18] shadow-2xl shadow-black/70 ring-1 ring-white/10">
               <img
-                src="/assets/images/rotina-hero.png"
-                alt="Rotina App Screenshot"
-                className="w-full max-w-[280px] sm:max-w-[320px] lg:max-w-[350px] h-auto object-contain transition-transform duration-500 hover:scale-[1.02]"
+                src="/assets/images/app-home.jpg"
+                alt={hero.imgAlt}
+                width={722}
+                height={1590}
+                loading="eager"
+                fetchPriority="high"
+                className="block h-auto w-full"
               />
             </div>
 
-            {/* Floating badge card - Bottom Right */}
+            {/* Floating badge card - below the phone, clear of the image */}
             <div
-              className="absolute -bottom-4 -right-4 z-20 glass rounded-2xl p-3 sm:p-4 shadow-2xl animate-float"
+              className="absolute left-1/2 -translate-x-1/2 -bottom-16 z-20 glass rounded-2xl p-3 sm:p-4 shadow-2xl animate-float"
               style={{ animationDelay: '1s' }}
             >
               <div className="flex items-center gap-3">
@@ -144,21 +140,10 @@ export default function Hero() {
                   <span className="text-white text-lg font-display font-700">R</span>
                 </div>
                 <div>
-                  <p className="text-white text-xs font-semibold">Rotina App</p>
-                  <p className="text-teal-300/80 text-[11px]">Habit Tracker</p>
+                  <p className="text-white text-xs font-semibold whitespace-nowrap">{hero.appName}</p>
+                  <p className="text-teal-300/80 text-[11px] whitespace-nowrap">{hero.appTagline}</p>
                 </div>
               </div>
-            </div>
-
-            {/* Floating rating card - Top Left */}
-            <div
-              className="absolute top-8 -left-6 z-20 glass rounded-2xl px-4 py-2.5 shadow-2xl animate-float"
-              style={{ animationDelay: '2s' }}
-            >
-              <p className="text-amber-400 text-xs font-bold flex items-center gap-1">
-                ⭐ <span>4.9</span>
-              </p>
-              <p className="text-white/60 text-[10px] font-medium">Top Rated App</p>
             </div>
           </div>
         </div>
@@ -166,14 +151,13 @@ export default function Hero() {
 
       {/* Scroll indicator */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-white/30 animate-bounce">
-        <button
-          type="button"
-          onClick={scrollToApps}
+        <a
+          href="#apps"
           aria-label="Scroll to Apps"
-          className="p-1 focus:outline-none cursor-pointer"
+          className="min-w-11 min-h-11 flex items-center justify-center focus:outline-none cursor-pointer"
         >
           <ChevronDown size={20} />
-        </button>
+        </a>
       </div>
     </section>
   );

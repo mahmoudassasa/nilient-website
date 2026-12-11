@@ -47,23 +47,26 @@ export default function About() {
               <div className="absolute inset-0 rounded-full bg-teal-500/20 blur-3xl scale-125" />
 
               {/* Floating App Preview */}
-              <div className="relative z-10 reveal drop-shadow-[0_20px_30px_rgba(0,0,0,0.7)]">
+              <div className="relative z-10 reveal">
                 <img
-                  src="/assets/images/rotina-hero.png"
-                  alt="Nilient Showcase"
+                  src="/assets/images/app-home.jpg"
+                  alt={about.imgAlt}
+                  width={722}
+                  height={1590}
+                  loading="lazy"
                   className="w-full max-w-[260px] sm:max-w-[290px] h-auto object-contain transition-transform duration-500 hover:scale-105"
                 />
               </div>
 
               {/* Floating Logo Badge */}
               <div className="absolute -top-4 -right-6 z-20 bg-[#12192e] border border-teal-500/30 rounded-2xl p-3 shadow-2xl reveal flex items-center justify-center w-16 h-16">
-                <img src="/assets/images/logo-transparent.png" alt="Nilient Logo" className="w-full h-full object-contain" />
+                <img src="/assets/images/logo-transparent.png" alt="Nilient Logo" width={512} height={512} loading="lazy" className="w-full h-full object-contain" />
               </div>
 
               {/* Floating Stat Card */}
               <div className="absolute -bottom-4 -left-6 z-20 bg-[#12192e]/90 border border-white/10 rounded-2xl px-5 py-3 shadow-2xl reveal backdrop-blur-md">
                 <p className="text-2xl font-display font-bold text-teal-400">2026</p>
-                <p className="text-slate-400 text-xs font-medium">Est. Year</p>
+                <p className="text-slate-400 text-xs font-medium">{about.estYear}</p>
               </div>
             </div>
           </div>
@@ -93,7 +96,7 @@ export default function About() {
             {/* Divider with Logo */}
             <div className="reveal flex items-center gap-4 pt-4">
               <div className="h-px flex-1 bg-gradient-to-r from-teal-500/40 to-transparent" />
-              <img src="/assets/images/logo-transparent.png" alt="Nilient" className="h-7 w-7 object-contain opacity-70" />
+              <img src="/assets/images/logo-transparent.png" alt="Nilient" width={512} height={512} loading="lazy" className="h-7 w-7 object-contain opacity-70" />
               <div className="h-px flex-1 bg-gradient-to-l from-amber-500/40 to-transparent" />
             </div>
           </div>
@@ -103,7 +106,7 @@ export default function About() {
         <div ref={valuesRef}>
           <div className="text-center mb-12 reveal">
             <h3 className="text-2xl md:text-3xl font-display font-bold text-white">
-              What We Stand For
+              {about.standFor}
             </h3>
           </div>
           

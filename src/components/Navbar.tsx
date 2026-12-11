@@ -1,11 +1,16 @@
 import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Menu, X, Globe } from 'lucide-react';
 import { useLang } from '../contexts/LanguageContext';
 
 export default function Navbar() {
   const { t, toggleLang, lang } = useLang();
+  const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const onProductPage = location.pathname.includes('/apps/routina');
+  const prefix = onProductPage ? (lang === 'ar' ? '/ar/' : '/') : '';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -20,11 +25,6 @@ export default function Navbar() {
     { label: t.nav.contact, href: '#contact' },
   ];
 
-  const handleNav = (href: string) => {
-    setMenuOpen(false);
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
@@ -36,17 +36,17 @@ export default function Navbar() {
       <nav className="max-w-7xl mx-auto px-6 flex items-center justify-between">
         {/* Logo */}
         <a
-          href="#home"
-          className="flex items-center gap-3 group"
-          onClick={e => {
-            e.preventDefault();
-            handleNav('#home');
-          }}
+          href={`${prefix}#home`}
+          className="flex items-center gap-3 group min-h-11"
+          onClick={() => setMenuOpen(false)}
         >
           <div className="relative">
             <img
               src="/assets/images/logo-transparent.png"
               alt="Nilient Logo"
+              width={40}
+              height={40}
+              loading="eager"
               className="h-10 w-10 object-contain transition-transform duration-300 group-hover:scale-105"
             />
             <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-teal-400 border-2 border-[#0a0f1d]" />
@@ -60,13 +60,12 @@ export default function Navbar() {
         <ul className="hidden md:flex items-center gap-1">
           {links.map(link => (
             <li key={link.href}>
-              <button
-                type="button"
-                onClick={() => handleNav(link.href)}
-                className="px-4 py-2 text-sm font-medium text-white/75 hover:text-white rounded-lg hover:bg-white/10 transition-all duration-200"
+              <a
+                href={`${prefix}${link.href}`}
+                className="inline-flex items-center min-h-11 px-4 py-2 text-sm font-medium text-white/75 hover:text-white rounded-lg hover:bg-white/10 transition-all duration-200"
               >
                 {link.label}
-              </button>
+              </a>
             </li>
           ))}
         </ul>
@@ -76,7 +75,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleLang}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white border border-white/20 hover:border-teal-400 hover:text-teal-300 transition-all duration-200 bg-white/5 hover:bg-white/10"
+            className="flex items-center gap-2 min-h-11 min-w-11 px-4 py-2 rounded-xl text-sm font-semibold text-white border border-white/20 hover:border-teal-400 hover:text-teal-300 transition-all duration-200 bg-white/5 hover:bg-white/10"
             aria-label="Switch language"
           >
             <Globe size={15} className="shrink-0" />
@@ -86,7 +85,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMenuOpen(v => !v)}
-            className="md:hidden p-2 rounded-lg text-white hover:bg-white/10 transition-colors"
+            className="md:hidden min-w-11 min-h-11 p-2 rounded-lg text-white hover:bg-white/10 transition-colors flex items-center justify-center"
             aria-label="Toggle menu"
           >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -102,16 +101,16 @@ export default function Navbar() {
       >
         <div className="bg-[#12192e]/95 backdrop-blur-xl border border-white/10 mx-4 mt-2 mb-2 rounded-2xl p-4 flex flex-col gap-1 shadow-2xl">
           {links.map(link => (
-            <button
-              type="button"
+            <a
+              href={`${prefix}${link.href}`}
               key={link.href}
-              onClick={() => handleNav(link.href)}
-              className={`px-4 py-3 text-sm font-medium text-white/80 hover:text-white rounded-xl hover:bg-white/10 transition-all ${
+              onClick={() => setMenuOpen(false)}
+              className={`flex items-center min-h-11 px-4 py-3 text-sm font-medium text-white/80 hover:text-white rounded-xl hover:bg-white/10 transition-all ${
                 lang === 'ar' ? 'text-end' : 'text-start'
               }`}
             >
               {link.label}
-            </button>
+            </a>
           ))}
         </div>
       </div>

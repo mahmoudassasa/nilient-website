@@ -1,9 +1,14 @@
 import { useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useLang } from '../contexts/LanguageContext';
 
 export default function Footer() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const location = useLocation();
   const { footer, nav } = t;
+
+  const onProductPage = location.pathname.includes('/apps/routina');
+  const prefix = onProductPage ? (lang === 'ar' ? '/ar/' : '/') : '';
 
   const footerRef = useRef<HTMLElement>(null);
 
@@ -23,10 +28,6 @@ export default function Footer() {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
-
-  const scrollTo = (id: string) => {
-    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
-  };
 
   const navLinks = [
     { label: nav.home, href: '#home' },
@@ -52,6 +53,9 @@ export default function Footer() {
               <img
                 src="/assets/images/logo-transparent.png"
                 alt="Nilient"
+                width={40}
+                height={40}
+                loading="lazy"
                 className="h-10 w-10 rounded-xl object-contain bg-[#12192e] border border-white/10 p-1"
               />
               <span className="text-white font-display font-bold text-xl tracking-wide">NILIENT</span>
@@ -66,16 +70,15 @@ export default function Footer() {
             <h4 className="text-slate-200 text-xs font-bold uppercase tracking-widest mb-5">
               {footer.links}
             </h4>
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col gap-1">
               {navLinks.map(link => (
                 <li key={link.href}>
-                  <button
-                    type="button"
-                    onClick={() => scrollTo(link.href)}
-                    className="text-slate-400 hover:text-teal-400 text-sm transition-colors duration-200 text-start"
+                  <a
+                    href={`${prefix}${link.href}`}
+                    className="inline-flex items-center min-h-11 text-slate-400 hover:text-teal-400 text-sm transition-colors duration-200 text-start"
                   >
                     {link.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -86,15 +89,20 @@ export default function Footer() {
             <h4 className="text-slate-200 text-xs font-bold uppercase tracking-widest mb-5">
               {footer.legal}
             </h4>
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col gap-1">
               <li>
-                <a href="/pages/routina/privacy-policy.html" className="text-slate-400 hover:text-teal-400 text-sm transition-colors duration-200">
+                <a href="/pages/routina/privacy-policy.html" className="inline-flex items-center min-h-11 text-slate-400 hover:text-teal-400 text-sm transition-colors duration-200">
                   {footer.privacy}
                 </a>
               </li>
               <li>
-                <a href="/pages/routina/terms.html" className="text-slate-400 hover:text-teal-400 text-sm transition-colors duration-200">
+                <a href="/pages/routina/terms.html" className="inline-flex items-center min-h-11 text-slate-400 hover:text-teal-400 text-sm transition-colors duration-200">
                   {footer.terms}
+                </a>
+              </li>
+              <li>
+                <a href="mailto:support@nilient.com" dir="ltr" className="inline-flex items-center min-h-11 text-slate-400 hover:text-teal-400 text-sm transition-colors duration-200">
+                  support@nilient.com
                 </a>
               </li>
             </ul>
@@ -106,7 +114,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="reveal flex items-center justify-center sm:justify-start">
-          <p className="text-slate-500 text-xs">
+          <p className="text-slate-400 text-xs">
             © {new Date().getFullYear()} {footer.copyright}
           </p>
         </div>
