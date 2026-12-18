@@ -12,9 +12,13 @@ const ALT_X_TAG = '<link rel="alternate" hreflang="x-default" href="https://nili
 const OG_TITLE_TAG = '<meta property="og:title" content="Nilient Software Solutions" />';
 const OG_DESC_TAG = '<meta property="og:description" content="Crafting world-class mobile apps that redefine digital experiences." />';
 const OG_URL_TAG = '<meta property="og:url" content="https://nilient.com/" />';
+const OG_IMAGE_TAG = '<meta property="og:image" content="https://nilient.com/og-image.jpg" />';
+const OG_IMAGE_WIDTH_TAG = '<meta property="og:image:width" content="1200" />';
+const OG_IMAGE_HEIGHT_TAG = '<meta property="og:image:height" content="630" />';
 const OG_LOCALE_TAG = '<meta property="og:locale" content="en_US" />';
 const TW_TITLE_TAG = '<meta name="twitter:title" content="Nilient Software Solutions" />';
 const TW_DESC_TAG = '<meta name="twitter:description" content="Crafting world-class mobile apps that redefine digital experiences." />';
+const TW_IMAGE_TAG = '<meta name="twitter:image" content="https://nilient.com/og-image.jpg" />';
 
 function escRe(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -53,6 +57,7 @@ const routes = [
     desc: 'Routina is a free habit tracker for Android with weekly progress charts, streaks, smart reminders and AI insights. Available in English and Arabic.',
     url: 'https://nilient.com/apps/routina',
     locale: 'en_US',
+    image: 'https://nilient.com/og-routina.png',
     alternates: { en: 'https://nilient.com/apps/routina', ar: 'https://nilient.com/ar/apps/routina', 'x-default': 'https://nilient.com/apps/routina' },
     ld: true,
   },
@@ -63,6 +68,7 @@ const routes = [
     desc: 'روتينا تطبيق مجاني لتتبع العادات على أندرويد مع مخططات تقدم أسبوعية وسلاسل وتذكيرات ذكية ورؤى بالذكاء الاصطناعي. متوفر بالإنجليزية والعربية.',
     url: 'https://nilient.com/ar',
     locale: 'ar_EG',
+    image: 'https://nilient.com/og-image.jpg',
     alternates: { en: 'https://nilient.com/', ar: 'https://nilient.com/ar', 'x-default': 'https://nilient.com/' },
     ld: false,
   },
@@ -73,6 +79,7 @@ const routes = [
     desc: 'روتينا تطبيق مجاني لتتبع العادات على أندرويد مع مخططات تقدم أسبوعية وسلاسل وتذكيرات ذكية ورؤى بالذكاء الاصطناعي. متوفر بالإنجليزية والعربية.',
     url: 'https://nilient.com/ar/apps/routina',
     locale: 'ar_EG',
+    image: 'https://nilient.com/og-routina.png',
     alternates: { en: 'https://nilient.com/apps/routina', ar: 'https://nilient.com/ar/apps/routina', 'x-default': 'https://nilient.com/apps/routina' },
     ld: true,
   },
@@ -90,9 +97,13 @@ for (const route of routes) {
   html = replaceTag(html, OG_TITLE_TAG, `<meta property="og:title" content="${route.title}" />`);
   html = replaceTag(html, OG_DESC_TAG, `<meta property="og:description" content="${route.desc}" />`);
   html = replaceTag(html, OG_URL_TAG, `<meta property="og:url" content="${route.url}" />`);
+  html = replaceTag(html, OG_IMAGE_TAG, `<meta property="og:image" content="${route.image}" />`);
+  html = replaceTag(html, OG_IMAGE_WIDTH_TAG, `<meta property="og:image:width" content="1200" />`);
+  html = replaceTag(html, OG_IMAGE_HEIGHT_TAG, `<meta property="og:image:height" content="630" />`);
   html = replaceTag(html, OG_LOCALE_TAG, `<meta property="og:locale" content="${route.locale}" />`);
   html = replaceTag(html, TW_TITLE_TAG, `<meta name="twitter:title" content="${route.title}" />`);
   html = replaceTag(html, TW_DESC_TAG, `<meta name="twitter:description" content="${route.desc}" />`);
+  html = replaceTag(html, TW_IMAGE_TAG, `<meta name="twitter:image" content="${route.image}" />`);
 
   if (route.lang === 'ar') {
     html = html.replace('<html lang="en">', '<html lang="ar" dir="rtl">');
