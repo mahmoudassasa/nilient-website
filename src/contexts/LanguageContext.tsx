@@ -86,29 +86,6 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     upsertLink('alternate', enUrl, 'en');
     upsertLink('alternate', arUrl, 'ar');
     upsertLink('alternate', enUrl, 'x-default');
-
-    // Page-scoped SoftwareApplication JSON-LD (Routina product page only).
-    const ldId = 'routina-jsonld';
-    const existingLd = document.getElementById(ldId);
-    if (isRoutina) {
-      const script = existingLd ?? document.createElement('script');
-      script.id = ldId;
-      script.type = 'application/ld+json';
-      script.textContent = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        name: 'Routina',
-        alternateName: 'Routina App',
-        operatingSystem: 'Android',
-        applicationCategory: 'Productivity',
-        url,
-        inLanguage: lang === 'ar' ? 'ar' : 'en',
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      });
-      if (!existingLd) document.head.appendChild(script);
-    } else if (existingLd) {
-      existingLd.remove();
-    }
   }, [lang, t, location.pathname]);
 
   // Cairo is loaded only on the Arabic route.
