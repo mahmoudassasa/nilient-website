@@ -4,35 +4,35 @@
     <loc>https://nilient.com/</loc>
     <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://nilient.com/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://nilient.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilient.com/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nilient.com/"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://nilient.com/ar</loc>
+    <loc>https://nilient.com/ar/</loc>
     <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://nilient.com/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://nilient.com/ar"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilient.com/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nilient.com/"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://nilient.com/apps/routina</loc>
+    <loc>https://nilient.com/apps/routina/</loc>
     <lastmod>2026-12-18</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nilient.com/apps/routina"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://nilient.com/ar/apps/routina"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilient.com/apps/routina"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilient.com/apps/routina/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilient.com/ar/apps/routina/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilient.com/apps/routina/"/>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://nilient.com/ar/apps/routina</loc>
+    <loc>https://nilient.com/ar/apps/routina/</loc>
     <lastmod>2026-12-18</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nilient.com/apps/routina"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://nilient.com/ar/apps/routina"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilient.com/apps/routina"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilient.com/apps/routina/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilient.com/ar/apps/routina/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilient.com/apps/routina/"/>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
